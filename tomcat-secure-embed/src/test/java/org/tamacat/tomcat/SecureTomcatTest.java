@@ -63,6 +63,8 @@ class SecureTomcatTest {
         ctx.addServletMappingDecoded("/login", "login");
         Tomcat.addServlet(ctx, "fail", new TestServlets.FailingServlet());
         ctx.addServletMappingDecoded("/fail", "fail");
+        Tomcat.addServlet(ctx, "available", new TestServlets.AvailableBodyServlet());
+        ctx.addServletMappingDecoded("/available", "available");
     }
 
     static Path webappDir(String name) throws URISyntaxException {
@@ -227,6 +229,34 @@ class SecureTomcatTest {
     void encodedSlashIsRejected() throws Exception {
         String res = raw("GET /app/..%2fWEB-INF/web.xml HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n");
         assertTrue(res.startsWith("HTTP/1.1 400"), res);
+    }
+
+    private static String chunkedPost(String secondChunk) throws IOException {
+        return raw("POST /api/available HTTP/1.1\r\nHost: localhost\r\nTransfer-Encoding: chunked\r\n" +
+                "Connection: close\r\n\r\n3\r\nabc\r\n" + secondChunk + "0\r\n\r\n");
+    }
+
+    @Test
+    void chunkedBodyIsReadWithAvailable() throws Exception {
+        String res = chunkedPost("2\r\nde\r\n");
+        assertTrue(res.startsWith("HTTP/1.1 200"), res);
+        assertTrue(res.endsWith("length=5"), res);
+    }
+
+    @Test
+    void chunkHeaderWithBareCrIsRejected() throws Exception {
+        // "2\r5\n" must not be read as a chunk size of 0x25 (upstream fix in Tomcat 11.0.30). Before the fix this
+        // was accepted when the application called available() and the body was read as 3 + 37 bytes.
+        String res = chunkedPost("2\r5\n" + "x".repeat(37) + "\r\n");
+        assertTrue(res.startsWith("HTTP/1.1 400"), res);
+        assertFalse(res.contains("length="), res);
+    }
+
+    @Test
+    void chunkExtensionWithBareCrIsRejected() throws Exception {
+        String res = chunkedPost("2;a\r5\n" + "x".repeat(37) + "\r\n");
+        assertTrue(res.startsWith("HTTP/1.1 400"), res);
+        assertFalse(res.contains("length="), res);
     }
 
     @Test
