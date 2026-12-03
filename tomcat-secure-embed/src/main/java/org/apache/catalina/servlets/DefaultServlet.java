@@ -65,6 +65,7 @@ import org.apache.catalina.connector.ResponseFacade;
 import org.apache.catalina.util.URLEncoder;
 import org.apache.catalina.webresources.CachedResource;
 import org.apache.tomcat.util.buf.B2CConverter;
+import org.apache.tomcat.util.http.FastHttpDateFormat;
 import org.apache.tomcat.util.http.Method;
 import org.apache.tomcat.util.http.ResponseUtil;
 import org.apache.tomcat.util.http.parser.AcceptEncoding;
@@ -685,7 +686,9 @@ public class DefaultServlet extends HttpServlet {
                 }
             }
 
-            randAccessContentFile.setLength(range.getLength());
+            if (range.getLength() != -1) {
+                randAccessContentFile.setLength(range.getLength());
+            }
 
             // Append data in request input stream to contentFile
             randAccessContentFile.seek(range.getStart());
@@ -892,7 +895,7 @@ public class DefaultServlet extends HttpServlet {
 
         if (resource.isFile() && !isError) {
             eTag = generateETag(resource);
-            lastModifiedHttp = resource.getLastModifiedHttp();
+            lastModifiedHttp = getLastModifiedHttp(resource);
         }
 
         // Check if the conditions specified in the optional If headers are
@@ -1179,6 +1182,19 @@ public class DefaultServlet extends HttpServlet {
                 }
             }
         }
+    }
+
+
+    /*
+     * A last modified time in the future must be replaced with the message origination date (RFC 9110, section
+     * 8.8.2.1). This is done for each response so the metadata of the resource, which may be cached, is not changed.
+     */
+    private static String getLastModifiedHttp(WebResource resource) {
+        long now = System.currentTimeMillis();
+        if (resource.getLastModified() > now) {
+            return FastHttpDateFormat.formatDate(now);
+        }
+        return resource.getLastModifiedHttp();
     }
 
 

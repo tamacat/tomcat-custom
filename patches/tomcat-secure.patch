@@ -1,9 +1,9 @@
-Security hardening patch for Apache Tomcat 11.0.29 embed sources (core + EL + Jasper + annotations API).
+Security hardening patch for Apache Tomcat 11.0.30 embed sources (core + EL + Jasper + annotations API).
 Apply after the removals listed in tools/removed-paths.txt (see tools/import-tomcat.sh).
 
 diff -ruN a/src/main/java/org/apache/catalina/Container.java b/src/main/java/org/apache/catalina/Container.java
---- a/src/main/java/org/apache/catalina/Container.java	2026-11-11 21:33:15.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/Container.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/Container.java	2026-12-04 03:05:54.000000000 +0900
++++ b/src/main/java/org/apache/catalina/Container.java	2026-12-04 02:59:48.000000000 +0900
 @@ -146,23 +146,6 @@
  
  
@@ -53,8 +53,8 @@ diff -ruN a/src/main/java/org/apache/catalina/Container.java b/src/main/java/org
       *
       * @param container    The container
 diff -ruN a/src/main/java/org/apache/catalina/Context.java b/src/main/java/org/apache/catalina/Context.java
---- a/src/main/java/org/apache/catalina/Context.java	2026-11-11 21:33:15.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/Context.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/Context.java	2026-12-04 03:05:54.000000000 +0900
++++ b/src/main/java/org/apache/catalina/Context.java	2026-12-04 02:59:49.000000000 +0900
 @@ -727,13 +727,6 @@
      void setJarScanner(JarScanner jarScanner);
  
@@ -70,8 +70,8 @@ diff -ruN a/src/main/java/org/apache/catalina/Context.java b/src/main/java/org/a
       *
       * @param logEffectiveWebXml set to <code>true</code> to log the complete web.xml that will be used for the webapp
 diff -ruN a/src/main/java/org/apache/catalina/Globals.java b/src/main/java/org/apache/catalina/Globals.java
---- a/src/main/java/org/apache/catalina/Globals.java	2026-11-11 21:33:19.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/Globals.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/Globals.java	2026-12-04 03:05:56.000000000 +0900
++++ b/src/main/java/org/apache/catalina/Globals.java	2026-12-04 02:59:56.000000000 +0900
 @@ -36,12 +36,6 @@
  
  
@@ -86,8 +86,8 @@ diff -ruN a/src/main/java/org/apache/catalina/Globals.java b/src/main/java/org/a
       */
      public static final String DISPATCHER_TYPE_ATTR = "org.apache.catalina.core.DISPATCHER_TYPE";
 diff -ruN a/src/main/java/org/apache/catalina/Server.java b/src/main/java/org/apache/catalina/Server.java
---- a/src/main/java/org/apache/catalina/Server.java	2026-11-11 21:33:23.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/Server.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/Server.java	2026-12-04 03:05:59.000000000 +0900
++++ b/src/main/java/org/apache/catalina/Server.java	2026-12-04 03:00:00.000000000 +0900
 @@ -20,7 +20,6 @@
  import java.util.concurrent.ScheduledExecutorService;
  
@@ -130,8 +130,8 @@ diff -ruN a/src/main/java/org/apache/catalina/Server.java b/src/main/java/org/ap
       * is used. Note that home and base may be the same (and are by default).
       *
 diff -ruN a/src/main/java/org/apache/catalina/connector/Connector.java b/src/main/java/org/apache/catalina/connector/Connector.java
---- a/src/main/java/org/apache/catalina/connector/Connector.java	2026-11-11 21:33:14.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/connector/Connector.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/connector/Connector.java	2026-12-04 03:05:53.000000000 +0900
++++ b/src/main/java/org/apache/catalina/connector/Connector.java	2026-12-04 02:59:46.000000000 +0900
 @@ -32,21 +32,14 @@
  import org.apache.coyote.AbstractProtocol;
  import org.apache.coyote.Adapter;
@@ -274,8 +274,8 @@ diff -ruN a/src/main/java/org/apache/catalina/connector/Connector.java b/src/mai
              protocolHandler.init();
          } catch (Exception e) {
 diff -ruN a/src/main/java/org/apache/catalina/connector/CoyoteAdapter.java b/src/main/java/org/apache/catalina/connector/CoyoteAdapter.java
---- a/src/main/java/org/apache/catalina/connector/CoyoteAdapter.java	2026-11-11 21:33:14.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/connector/CoyoteAdapter.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/connector/CoyoteAdapter.java	2026-12-04 03:05:53.000000000 +0900
++++ b/src/main/java/org/apache/catalina/connector/CoyoteAdapter.java	2026-12-04 02:59:46.000000000 +0900
 @@ -20,7 +20,6 @@
  import java.io.Serial;
  import java.nio.charset.Charset;
@@ -396,8 +396,8 @@ diff -ruN a/src/main/java/org/apache/catalina/connector/CoyoteAdapter.java b/src
      /**
       * Parse session id in Cookie.
 diff -ruN a/src/main/java/org/apache/catalina/connector/Request.java b/src/main/java/org/apache/catalina/connector/Request.java
---- a/src/main/java/org/apache/catalina/connector/Request.java	2026-11-11 21:33:14.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/connector/Request.java	2026-11-11 21:31:14.000000000 +0900
+--- a/src/main/java/org/apache/catalina/connector/Request.java	2026-12-04 03:05:54.000000000 +0900
++++ b/src/main/java/org/apache/catalina/connector/Request.java	2026-12-04 03:02:27.000000000 +0900
 @@ -41,7 +41,6 @@
  import java.util.concurrent.ConcurrentHashMap;
  import java.util.concurrent.atomic.AtomicBoolean;
@@ -561,12 +561,41 @@ diff -ruN a/src/main/java/org/apache/catalina/connector/Request.java b/src/main/
          if (asyncContext == null) {
              asyncContext = new AsyncContextImpl(this);
          }
-@@ -1924,66 +1853,8 @@
+@@ -1644,16 +1573,6 @@
+         return asyncContext.isStarted();
+     }
+ 
+-    private boolean isAsyncError() {
+-        if (asyncContext == null) {
+-            return false;
+-        }
+-
+-        AtomicBoolean result = new AtomicBoolean(false);
+-        coyoteRequest.action(ActionCode.ASYNC_IS_ERROR, result);
+-        return result.get();
+-    }
+-
+     /**
+      * Check if async dispatch is in progress.
+      *
+@@ -1934,98 +1853,8 @@
      @Override
      public <T extends HttpUpgradeHandler> T upgrade(Class<T> httpUpgradeHandlerClass)
              throws IOException, ServletException {
--        if (isAsyncStarted()) {
--            throw new IllegalStateException(sm.getString("coyoteRequest.upgradeAfterAsync"));
+-        if (upgradeRequested) {
+-            throw new IllegalStateException(sm.getString("coyoteRequest.upgradeAfterUpgrade"));
+-        }
+-        /*
+-         * Upgrade is permitted while asynchronous processing is in progress. The upgrade completes the asynchronous
+-         * processing so it must be called before the application calls AsyncContext.complete() or
+-         * AsyncContext.dispatch().
+-         */
+-        if (isAsyncCompleting() || isAsyncDispatching()) {
+-            throw new IllegalStateException(sm.getString("coyoteRequest.upgradeAfterAsyncEnd"));
+-        }
+-        // An error has occurred (e.g. AsyncListener.onError() is being called) so upgrading is no longer appropriate
+-        if (isAsyncError()) {
+-            throw new IllegalStateException(sm.getString("coyoteRequest.upgradeAfterAsyncError"));
 -        }
 -        if (response.isCommitted()) {
 -            throw new IllegalStateException(sm.getString("coyoteRequest.upgradeAfterCommit"));
@@ -586,10 +615,18 @@ diff -ruN a/src/main/java/org/apache/catalina/connector/Request.java b/src/main/
 -        } catch (ReflectiveOperationException | NamingException | IllegalArgumentException | SecurityException e) {
 -            throw new ServletException(e);
 -        }
--        UpgradeToken upgradeToken = new UpgradeToken(handler, getContext(), instanceManager,
--                getUpgradeProtocolName(httpUpgradeHandlerClass));
+-        try {
+-            UpgradeToken upgradeToken = new UpgradeToken(handler, getContext(), instanceManager,
+-                    getUpgradeProtocolName(httpUpgradeHandlerClass));
 -
--        coyoteRequest.action(ActionCode.UPGRADE, upgradeToken);
+-            // This will fail if the protocol does not support HTTP upgrade
+-            coyoteRequest.action(ActionCode.UPGRADE, upgradeToken);
+-        } catch (Throwable t) {
+-            ExceptionUtils.handleThrowable(t);
+-            // The handler has been created but nothing will use it so it needs to be destroyed
+-            destroyUpgradeHandler(instanceManager, handler);
+-            throw t;
+-        }
 -        upgradeRequested = true;
 -
 -        // Output required by RFC2616. Protocol specific headers should have
@@ -597,6 +634,18 @@ diff -ruN a/src/main/java/org/apache/catalina/connector/Request.java b/src/main/
 -        response.setStatus(HttpServletResponse.SC_SWITCHING_PROTOCOLS);
 -
 -        return handler;
+-    }
+-
+-
+-    private void destroyUpgradeHandler(InstanceManager instanceManager, HttpUpgradeHandler handler) {
+-        if (instanceManager != null) {
+-            try {
+-                instanceManager.destroyInstance(handler);
+-            } catch (Throwable t) {
+-                ExceptionUtils.handleThrowable(t);
+-                log.warn(sm.getString("coyoteRequest.upgradeHandlerDestroyFail"), t);
+-            }
+-        }
 -    }
 -
 -
@@ -630,7 +679,7 @@ diff -ruN a/src/main/java/org/apache/catalina/connector/Request.java b/src/main/
      }
  
  
-@@ -2248,67 +2119,9 @@
+@@ -2290,67 +2119,9 @@
  
      @Override
      public boolean isUserInRole(String role) {
@@ -701,7 +750,7 @@ diff -ruN a/src/main/java/org/apache/catalina/connector/Request.java b/src/main/
      }
  
  
-@@ -2324,41 +2137,6 @@
+@@ -2366,41 +2137,6 @@
  
      @Override
      public Principal getUserPrincipal() {
@@ -743,7 +792,7 @@ diff -ruN a/src/main/java/org/apache/catalina/connector/Request.java b/src/main/
          return userPrincipal;
      }
  
-@@ -2460,25 +2238,20 @@
+@@ -2502,25 +2238,20 @@
  
      @Override
      public boolean authenticate(HttpServletResponse response) throws IOException, ServletException {
@@ -775,7 +824,7 @@ diff -ruN a/src/main/java/org/apache/catalina/connector/Request.java b/src/main/
      }
  
  
-@@ -3267,20 +3040,6 @@
+@@ -3309,20 +3040,6 @@
                  request.notifyAttributeAssigned(name, value, oldValue);
              }
          });
@@ -797,8 +846,8 @@ diff -ruN a/src/main/java/org/apache/catalina/connector/Request.java b/src/main/
              @Override
              public Object get(Request request, String name) {
 diff -ruN a/src/main/java/org/apache/catalina/core/ContainerBase.java b/src/main/java/org/apache/catalina/core/ContainerBase.java
---- a/src/main/java/org/apache/catalina/core/ContainerBase.java	2026-11-11 21:33:16.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/core/ContainerBase.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/core/ContainerBase.java	2026-12-04 03:05:55.000000000 +0900
++++ b/src/main/java/org/apache/catalina/core/ContainerBase.java	2026-12-04 02:59:51.000000000 +0900
 @@ -29,14 +29,12 @@
  import java.util.concurrent.Future;
  import java.util.concurrent.ScheduledFuture;
@@ -1095,8 +1144,8 @@ diff -ruN a/src/main/java/org/apache/catalina/core/ContainerBase.java b/src/main
          while (current != null) {
              try {
 diff -ruN a/src/main/java/org/apache/catalina/core/DefaultInstanceManager.java b/src/main/java/org/apache/catalina/core/DefaultInstanceManager.java
---- a/src/main/java/org/apache/catalina/core/DefaultInstanceManager.java	2026-11-11 21:33:16.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/core/DefaultInstanceManager.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/core/DefaultInstanceManager.java	2026-12-04 03:05:55.000000000 +0900
++++ b/src/main/java/org/apache/catalina/core/DefaultInstanceManager.java	2026-12-04 02:59:51.000000000 +0900
 @@ -19,12 +19,10 @@
  import java.io.IOException;
  import java.io.InputStream;
@@ -1500,8 +1549,8 @@ diff -ruN a/src/main/java/org/apache/catalina/core/DefaultInstanceManager.java b
          PRE_DESTROY
      }
 diff -ruN a/src/main/java/org/apache/catalina/core/StandardContext.java b/src/main/java/org/apache/catalina/core/StandardContext.java
---- a/src/main/java/org/apache/catalina/core/StandardContext.java	2026-11-11 21:33:17.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/core/StandardContext.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/core/StandardContext.java	2026-12-04 03:05:55.000000000 +0900
++++ b/src/main/java/org/apache/catalina/core/StandardContext.java	2026-12-04 02:59:52.000000000 +0900
 @@ -25,7 +25,6 @@
  import java.util.ArrayDeque;
  import java.util.ArrayList;
@@ -2064,8 +2113,8 @@ diff -ruN a/src/main/java/org/apache/catalina/core/StandardContext.java b/src/ma
      public boolean getPaused() {
          return this.paused;
 diff -ruN a/src/main/java/org/apache/catalina/core/StandardEngine.java b/src/main/java/org/apache/catalina/core/StandardEngine.java
---- a/src/main/java/org/apache/catalina/core/StandardEngine.java	2026-11-11 21:33:17.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/core/StandardEngine.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/core/StandardEngine.java	2026-12-04 03:05:55.000000000 +0900
++++ b/src/main/java/org/apache/catalina/core/StandardEngine.java	2026-12-04 02:59:52.000000000 +0900
 @@ -32,12 +32,10 @@
  import org.apache.catalina.LifecycleEvent;
  import org.apache.catalina.LifecycleException;
@@ -2109,8 +2158,8 @@ diff -ruN a/src/main/java/org/apache/catalina/core/StandardEngine.java b/src/mai
      }
  
 diff -ruN a/src/main/java/org/apache/catalina/core/StandardServer.java b/src/main/java/org/apache/catalina/core/StandardServer.java
---- a/src/main/java/org/apache/catalina/core/StandardServer.java	2026-11-11 21:33:17.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/core/StandardServer.java	2026-11-11 21:28:51.000000000 +0900
+--- a/src/main/java/org/apache/catalina/core/StandardServer.java	2026-12-04 03:05:55.000000000 +0900
++++ b/src/main/java/org/apache/catalina/core/StandardServer.java	2026-12-04 02:59:53.000000000 +0900
 @@ -20,14 +20,6 @@
  import java.beans.PropertyChangeSupport;
  import java.io.ByteArrayOutputStream;
@@ -2472,8 +2521,8 @@ diff -ruN a/src/main/java/org/apache/catalina/core/StandardServer.java b/src/mai
      /**
       * @return the MBean domain for this server. The domain is obtained using the following search order:
 diff -ruN a/src/main/java/org/apache/catalina/deploy/NamingResourcesImpl.java b/src/main/java/org/apache/catalina/deploy/NamingResourcesImpl.java
---- a/src/main/java/org/apache/catalina/deploy/NamingResourcesImpl.java	2026-11-11 21:33:18.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/deploy/NamingResourcesImpl.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/deploy/NamingResourcesImpl.java	2026-12-04 03:05:56.000000000 +0900
++++ b/src/main/java/org/apache/catalina/deploy/NamingResourcesImpl.java	2026-12-04 02:59:54.000000000 +0900
 @@ -21,7 +21,6 @@
  import java.io.Serial;
  import java.io.Serializable;
@@ -2681,8 +2730,8 @@ diff -ruN a/src/main/java/org/apache/catalina/deploy/NamingResourcesImpl.java b/
      @Override
      protected void destroyInternal() throws LifecycleException {
 diff -ruN a/src/main/java/org/apache/catalina/loader/WebappLoader.java b/src/main/java/org/apache/catalina/loader/WebappLoader.java
---- a/src/main/java/org/apache/catalina/loader/WebappLoader.java	2026-11-11 21:33:19.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/loader/WebappLoader.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/loader/WebappLoader.java	2026-12-04 03:05:57.000000000 +0900
++++ b/src/main/java/org/apache/catalina/loader/WebappLoader.java	2026-12-04 02:59:58.000000000 +0900
 @@ -37,9 +37,6 @@
  import org.apache.catalina.util.ToStringUtil;
  import org.apache.juli.logging.Log;
@@ -2772,8 +2821,8 @@ diff -ruN a/src/main/java/org/apache/catalina/loader/WebappLoader.java b/src/mai
 -    }
  }
 diff -ruN a/src/main/java/org/apache/catalina/mbeans/ContainerMBean.java b/src/main/java/org/apache/catalina/mbeans/ContainerMBean.java
---- a/src/main/java/org/apache/catalina/mbeans/ContainerMBean.java	2026-11-11 21:33:20.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/mbeans/ContainerMBean.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/mbeans/ContainerMBean.java	2026-12-04 03:05:58.000000000 +0900
++++ b/src/main/java/org/apache/catalina/mbeans/ContainerMBean.java	2026-12-04 02:59:59.000000000 +0900
 @@ -32,9 +32,7 @@
  import org.apache.catalina.Valve;
  import org.apache.catalina.core.ContainerBase;
@@ -2797,8 +2846,8 @@ diff -ruN a/src/main/java/org/apache/catalina/mbeans/ContainerMBean.java b/src/m
              contained.addLifecycleListener(config);
          }
 diff -ruN a/src/main/java/org/apache/catalina/mbeans/MBeanUtils.java b/src/main/java/org/apache/catalina/mbeans/MBeanUtils.java
---- a/src/main/java/org/apache/catalina/mbeans/MBeanUtils.java	2026-11-11 21:33:21.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/mbeans/MBeanUtils.java	2026-11-11 21:28:51.000000000 +0900
+--- a/src/main/java/org/apache/catalina/mbeans/MBeanUtils.java	2026-12-04 03:05:58.000000000 +0900
++++ b/src/main/java/org/apache/catalina/mbeans/MBeanUtils.java	2026-12-04 03:00:00.000000000 +0900
 @@ -16,8 +16,6 @@
   */
  package org.apache.catalina.mbeans;
@@ -3220,8 +3269,8 @@ diff -ruN a/src/main/java/org/apache/catalina/mbeans/MBeanUtils.java b/src/main/
 -    }
  }
 diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src/main/java/org/apache/catalina/servlets/DefaultServlet.java
---- a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java	2026-11-11 21:33:23.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/servlets/DefaultServlet.java	2026-11-11 21:28:51.000000000 +0900
+--- a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java	2026-12-04 03:05:59.000000000 +0900
++++ b/src/main/java/org/apache/catalina/servlets/DefaultServlet.java	2026-12-04 03:04:04.000000000 +0900
 @@ -17,8 +17,6 @@
  package org.apache.catalina.servlets;
  
@@ -3258,7 +3307,7 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
  import jakarta.servlet.DispatcherType;
  import jakarta.servlet.RequestDispatcher;
  import jakarta.servlet.ServletContext;
-@@ -73,12 +62,9 @@
+@@ -73,8 +62,6 @@
  import org.apache.catalina.WebResourceRoot;
  import org.apache.catalina.connector.RequestFacade;
  import org.apache.catalina.connector.ResponseFacade;
@@ -3267,11 +3316,7 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
  import org.apache.catalina.util.URLEncoder;
  import org.apache.catalina.webresources.CachedResource;
  import org.apache.tomcat.util.buf.B2CConverter;
--import org.apache.tomcat.util.http.FastHttpDateFormat;
- import org.apache.tomcat.util.http.Method;
- import org.apache.tomcat.util.http.ResponseUtil;
- import org.apache.tomcat.util.http.parser.AcceptEncoding;
-@@ -86,7 +72,6 @@
+@@ -86,7 +73,6 @@
  import org.apache.tomcat.util.http.parser.EntityTag;
  import org.apache.tomcat.util.http.parser.Ranges;
  import org.apache.tomcat.util.res.StringManager;
@@ -3279,7 +3324,7 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
  
  
  /**
-@@ -180,19 +165,15 @@
+@@ -180,19 +166,15 @@
      protected int input = 2048;
  
      /**
@@ -3302,7 +3347,7 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
  
      /**
       * List of compression formats to serve and their preference order.
-@@ -205,26 +186,6 @@
+@@ -205,26 +187,6 @@
      protected int output = 2048;
  
      /**
@@ -3329,7 +3374,7 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
       * The complete set of web application resources
       */
      protected transient WebResourceRoot resources = null;
-@@ -256,24 +217,9 @@
+@@ -256,24 +218,9 @@
      protected boolean useAcceptRanges = true;
  
      /**
@@ -3355,7 +3400,7 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
  
      /**
       * Use strong etags whenever possible.
-@@ -311,7 +257,10 @@
+@@ -311,7 +258,10 @@
              output = Integer.parseInt(getServletConfig().getInitParameter("output"));
          }
  
@@ -3367,7 +3412,7 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
  
          if (getServletConfig().getInitParameter("directoryRedirectStatusCode") != null) {
              String statusCodeString = getServletConfig().getInitParameter("directoryRedirectStatusCode");
-@@ -328,8 +277,10 @@
+@@ -328,8 +278,10 @@
              }
          }
  
@@ -3380,7 +3425,7 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
          }
  
          compressionFormats = parseCompressionFormats(getServletConfig().getInitParameter("precompressed"),
-@@ -370,11 +321,6 @@
+@@ -370,11 +322,6 @@
              }
          }
  
@@ -3392,7 +3437,7 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
          if (getServletConfig().getInitParameter("useAcceptRanges") != null) {
              useAcceptRanges = Boolean.parseBoolean(getServletConfig().getInitParameter("useAcceptRanges"));
          }
-@@ -398,25 +344,6 @@
+@@ -398,25 +345,6 @@
              throw new UnavailableException(sm.getString("defaultServlet.noResources"));
          }
  
@@ -3418,7 +3463,7 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
  
          if (getServletConfig().getInitParameter("allowPartialPut") != null) {
              allowPartialPut = Boolean.parseBoolean(getServletConfig().getInitParameter("allowPartialPut"));
-@@ -509,35 +436,12 @@
+@@ -509,35 +437,12 @@
  
  
      /**
@@ -3455,7 +3500,7 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
      }
  
  
-@@ -1025,14 +929,10 @@
+@@ -1027,14 +932,10 @@
                  return;
              }
  
@@ -3474,7 +3519,7 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
          } else {
              if (!isError) {
                  if (useAcceptRanges) {
-@@ -1151,73 +1051,65 @@
+@@ -1153,73 +1054,65 @@
                  if (ostream == null) {
                      // Output via a writer so can't use sendfile or write
                      // content directly.
@@ -3599,7 +3644,7 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
                              }
                          }
                      }
-@@ -1706,529 +1598,6 @@
+@@ -1721,529 +1614,6 @@
      }
  
  
@@ -4129,7 +4174,7 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
      // -------------------------------------------------------- protected Methods
  
      /**
-@@ -2911,272 +2280,6 @@
+@@ -2926,272 +2296,6 @@
      }
  
  
@@ -4403,8 +4448,8 @@ diff -ruN a/src/main/java/org/apache/catalina/servlets/DefaultServlet.java b/src
          return (s1, s2) -> {
              Boolean r1 = keyExtractor.apply(s1);
 diff -ruN a/src/main/java/org/apache/catalina/session/ManagerBase.java b/src/main/java/org/apache/catalina/session/ManagerBase.java
---- a/src/main/java/org/apache/catalina/session/ManagerBase.java	2026-11-11 21:33:23.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/session/ManagerBase.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/session/ManagerBase.java	2026-12-04 03:06:00.000000000 +0900
++++ b/src/main/java/org/apache/catalina/session/ManagerBase.java	2026-12-04 03:00:01.000000000 +0900
 @@ -200,11 +200,6 @@
  
      private boolean notifyAttributeListenerOnUnchangedValue = true;
@@ -4446,8 +4491,8 @@ diff -ruN a/src/main/java/org/apache/catalina/session/ManagerBase.java b/src/mai
  
      /**
 diff -ruN a/src/main/java/org/apache/catalina/session/StandardManager.java b/src/main/java/org/apache/catalina/session/StandardManager.java
---- a/src/main/java/org/apache/catalina/session/StandardManager.java	2026-11-11 21:33:24.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/session/StandardManager.java	2026-11-11 21:28:51.000000000 +0900
+--- a/src/main/java/org/apache/catalina/session/StandardManager.java	2026-12-04 03:06:00.000000000 +0900
++++ b/src/main/java/org/apache/catalina/session/StandardManager.java	2026-12-04 03:00:01.000000000 +0900
 @@ -16,37 +16,19 @@
   */
  package org.apache.catalina.session;
@@ -4754,8 +4799,8 @@ diff -ruN a/src/main/java/org/apache/catalina/session/StandardManager.java b/src
 -    }
  }
 diff -ruN a/src/main/java/org/apache/catalina/session/StandardSession.java b/src/main/java/org/apache/catalina/session/StandardSession.java
---- a/src/main/java/org/apache/catalina/session/StandardSession.java	2026-11-11 21:33:24.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/session/StandardSession.java	2026-11-11 21:28:51.000000000 +0900
+--- a/src/main/java/org/apache/catalina/session/StandardSession.java	2026-12-04 03:06:00.000000000 +0900
++++ b/src/main/java/org/apache/catalina/session/StandardSession.java	2026-12-04 03:00:01.000000000 +0900
 @@ -17,21 +17,18 @@
  package org.apache.catalina.session;
  
@@ -5129,8 +5174,8 @@ diff -ruN a/src/main/java/org/apache/catalina/session/StandardSession.java b/src
      /**
       * Should the given session attribute be excluded? This implementation checks:
 diff -ruN a/src/main/java/org/apache/catalina/startup/CatalinaBaseConfigurationSource.java b/src/main/java/org/apache/catalina/startup/CatalinaBaseConfigurationSource.java
---- a/src/main/java/org/apache/catalina/startup/CatalinaBaseConfigurationSource.java	2026-11-11 21:33:24.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/startup/CatalinaBaseConfigurationSource.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/startup/CatalinaBaseConfigurationSource.java	2026-12-04 03:06:00.000000000 +0900
++++ b/src/main/java/org/apache/catalina/startup/CatalinaBaseConfigurationSource.java	2026-12-04 03:00:02.000000000 +0900
 @@ -76,7 +76,7 @@
          IOException ioException = null;
          Resource result = null;
@@ -5141,8 +5186,8 @@ diff -ruN a/src/main/java/org/apache/catalina/startup/CatalinaBaseConfigurationS
              } else {
                  result = getResource(serverXmlPath);
 diff -ruN a/src/main/java/org/apache/catalina/startup/ContextConfig.java b/src/main/java/org/apache/catalina/startup/ContextConfig.java
---- a/src/main/java/org/apache/catalina/startup/ContextConfig.java	2026-11-11 21:33:25.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/startup/ContextConfig.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/startup/ContextConfig.java	2026-12-04 03:06:01.000000000 +0900
++++ b/src/main/java/org/apache/catalina/startup/ContextConfig.java	2026-12-04 03:00:03.000000000 +0900
 @@ -50,7 +50,6 @@
  import jakarta.servlet.SessionCookieConfig;
  import jakarta.servlet.annotation.HandlesTypes;
@@ -5384,8 +5429,8 @@ diff -ruN a/src/main/java/org/apache/catalina/startup/ContextConfig.java b/src/m
          if (log.isTraceEnabled()) {
              log.trace("Pipeline Configuration:");
 diff -ruN a/src/main/java/org/apache/catalina/startup/ContextRuleSet.java b/src/main/java/org/apache/catalina/startup/ContextRuleSet.java
---- a/src/main/java/org/apache/catalina/startup/ContextRuleSet.java	2026-11-11 21:33:25.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/startup/ContextRuleSet.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/startup/ContextRuleSet.java	2026-12-04 03:06:01.000000000 +0900
++++ b/src/main/java/org/apache/catalina/startup/ContextRuleSet.java	2026-12-04 03:00:03.000000000 +0900
 @@ -126,7 +126,6 @@
          digester.addSetNext(prefix + "Context/Parameter", "addApplicationParameter",
                  "org.apache.tomcat.util.descriptor.web.ApplicationParameter");
@@ -5395,8 +5440,8 @@ diff -ruN a/src/main/java/org/apache/catalina/startup/ContextRuleSet.java b/src/
          digester.addObjectCreate(prefix + "Context/Resources", "org.apache.catalina.webresources.StandardRoot",
                  "className");
 diff -ruN a/src/main/java/org/apache/catalina/startup/FailedContext.java b/src/main/java/org/apache/catalina/startup/FailedContext.java
---- a/src/main/java/org/apache/catalina/startup/FailedContext.java	2026-11-11 21:33:25.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/startup/FailedContext.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/startup/FailedContext.java	2026-12-04 03:06:01.000000000 +0900
++++ b/src/main/java/org/apache/catalina/startup/FailedContext.java	2026-12-04 03:00:04.000000000 +0900
 @@ -33,8 +33,6 @@
  import jakarta.servlet.descriptor.JspConfigDescriptor;
  
@@ -5461,8 +5506,8 @@ diff -ruN a/src/main/java/org/apache/catalina/startup/FailedContext.java b/src/m
          // NO-OP
      }
 diff -ruN a/src/main/java/org/apache/catalina/startup/Tomcat.java b/src/main/java/org/apache/catalina/startup/Tomcat.java
---- a/src/main/java/org/apache/catalina/startup/Tomcat.java	2026-11-11 21:33:25.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/startup/Tomcat.java	2026-11-11 21:28:51.000000000 +0900
+--- a/src/main/java/org/apache/catalina/startup/Tomcat.java	2026-12-04 03:06:02.000000000 +0900
++++ b/src/main/java/org/apache/catalina/startup/Tomcat.java	2026-12-04 03:00:04.000000000 +0900
 @@ -25,11 +25,7 @@
  import java.net.MalformedURLException;
  import java.net.URL;
@@ -5785,8 +5830,8 @@ diff -ruN a/src/main/java/org/apache/catalina/startup/Tomcat.java b/src/main/jav
 -
  }
 diff -ruN a/src/main/java/org/apache/catalina/util/ServerInfo.java b/src/main/java/org/apache/catalina/util/ServerInfo.java
---- a/src/main/java/org/apache/catalina/util/ServerInfo.java	2026-11-11 21:33:27.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/util/ServerInfo.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/util/ServerInfo.java	2026-12-04 03:06:03.000000000 +0900
++++ b/src/main/java/org/apache/catalina/util/ServerInfo.java	2026-12-04 03:00:07.000000000 +0900
 @@ -136,14 +136,13 @@
      }
  
@@ -5884,8 +5929,8 @@ diff -ruN a/src/main/java/org/apache/catalina/util/ServerInfo.java b/src/main/ja
          if (catalinaHome != null) {
              File libDir = new File(catalinaHome, "lib");
 diff -ruN a/src/main/java/org/apache/catalina/valves/AbstractAccessLogValve.java b/src/main/java/org/apache/catalina/valves/AbstractAccessLogValve.java
---- a/src/main/java/org/apache/catalina/valves/AbstractAccessLogValve.java	2026-11-11 21:33:28.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/valves/AbstractAccessLogValve.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/valves/AbstractAccessLogValve.java	2026-12-04 03:06:04.000000000 +0900
++++ b/src/main/java/org/apache/catalina/valves/AbstractAccessLogValve.java	2026-12-04 03:00:08.000000000 +0900
 @@ -45,7 +45,6 @@
  import org.apache.catalina.connector.ClientAbortException;
  import org.apache.catalina.connector.Request;
@@ -5933,8 +5978,8 @@ diff -ruN a/src/main/java/org/apache/catalina/valves/AbstractAccessLogValve.java
              case 's':
                  return new SessionAttributeElement(name);
 diff -ruN a/src/main/java/org/apache/catalina/valves/ErrorReportValve.java b/src/main/java/org/apache/catalina/valves/ErrorReportValve.java
---- a/src/main/java/org/apache/catalina/valves/ErrorReportValve.java	2026-11-11 21:33:28.000000000 +0900
-+++ b/src/main/java/org/apache/catalina/valves/ErrorReportValve.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/catalina/valves/ErrorReportValve.java	2026-12-04 03:06:04.000000000 +0900
++++ b/src/main/java/org/apache/catalina/valves/ErrorReportValve.java	2026-12-04 03:00:09.000000000 +0900
 @@ -50,9 +50,11 @@
   */
  public class ErrorReportValve extends ValveBase {
@@ -5950,8 +5995,8 @@ diff -ruN a/src/main/java/org/apache/catalina/valves/ErrorReportValve.java b/src
      private final ErrorPageSupport errorPageSupport = new ErrorPageSupport();
  
 diff -ruN a/src/main/java/org/apache/coyote/AbstractProcessor.java b/src/main/java/org/apache/coyote/AbstractProcessor.java
---- a/src/main/java/org/apache/coyote/AbstractProcessor.java	2026-11-11 21:33:31.000000000 +0900
-+++ b/src/main/java/org/apache/coyote/AbstractProcessor.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/coyote/AbstractProcessor.java	2026-12-04 03:06:06.000000000 +0900
++++ b/src/main/java/org/apache/coyote/AbstractProcessor.java	2026-12-04 03:00:14.000000000 +0900
 @@ -18,7 +18,6 @@
  
  import java.io.IOException;
@@ -5977,7 +6022,7 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProcessor.java b/src/main/ja
  
  
      /**
-@@ -196,12 +192,6 @@
+@@ -194,12 +190,6 @@
      }
  
  
@@ -5990,7 +6035,7 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProcessor.java b/src/main/ja
      /**
       * Provides a mechanism to trigger processing on a container thread.
       *
-@@ -558,19 +548,6 @@
+@@ -556,19 +546,6 @@
                  break;
              }
  
@@ -6010,7 +6055,7 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProcessor.java b/src/main/ja
  
              // Servlet 3.0 asynchronous support
              case ASYNC_START: {
-@@ -688,11 +665,6 @@
+@@ -686,11 +663,6 @@
                  break;
              }
  
@@ -6022,7 +6067,7 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProcessor.java b/src/main/ja
  
              // Servlet 4.0 Trailers
              case IS_TRAILER_FIELDS_READY: {
-@@ -911,63 +883,6 @@
+@@ -909,63 +881,6 @@
  
  
      /**
@@ -6086,7 +6131,7 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProcessor.java b/src/main/ja
       * Processes a socket event.
       *
       * @param event The socket event to process
-@@ -1056,49 +971,6 @@
+@@ -1054,49 +969,6 @@
      }
  
  
@@ -6137,8 +6182,8 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProcessor.java b/src/main/ja
       * Checks if trailer fields are ready.
       *
 diff -ruN a/src/main/java/org/apache/coyote/AbstractProcessorLight.java b/src/main/java/org/apache/coyote/AbstractProcessorLight.java
---- a/src/main/java/org/apache/coyote/AbstractProcessorLight.java	2026-11-11 21:33:31.000000000 +0900
-+++ b/src/main/java/org/apache/coyote/AbstractProcessorLight.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/coyote/AbstractProcessorLight.java	2026-12-04 03:06:06.000000000 +0900
++++ b/src/main/java/org/apache/coyote/AbstractProcessorLight.java	2026-12-04 03:00:15.000000000 +0900
 @@ -61,7 +61,7 @@
                  }
              } else if (status == SocketEvent.DISCONNECT) {
@@ -6149,8 +6194,8 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProcessorLight.java b/src/ma
                  state = checkForPipelinedData(state, socketWrapper);
              } else if (status == SocketEvent.OPEN_WRITE) {
 diff -ruN a/src/main/java/org/apache/coyote/AbstractProtocol.java b/src/main/java/org/apache/coyote/AbstractProtocol.java
---- a/src/main/java/org/apache/coyote/AbstractProtocol.java	2026-11-11 21:33:31.000000000 +0900
-+++ b/src/main/java/org/apache/coyote/AbstractProtocol.java	2026-11-11 21:28:51.000000000 +0900
+--- a/src/main/java/org/apache/coyote/AbstractProtocol.java	2026-12-04 03:06:06.000000000 +0900
++++ b/src/main/java/org/apache/coyote/AbstractProtocol.java	2026-12-04 03:03:05.000000000 +0900
 @@ -19,7 +19,6 @@
  import java.io.IOException;
  import java.net.InetAddress;
@@ -6159,7 +6204,7 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProtocol.java b/src/main/jav
  import java.util.Set;
  import java.util.concurrent.CancellationException;
  import java.util.concurrent.ConcurrentHashMap;
-@@ -38,12 +37,8 @@
+@@ -38,13 +37,8 @@
  import javax.management.MalformedObjectNameException;
  import javax.management.ObjectName;
  
@@ -6167,12 +6212,13 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProtocol.java b/src/main/jav
 -import jakarta.servlet.http.WebConnection;
  
 -import org.apache.coyote.http11.upgrade.InternalHttpUpgradeHandler;
+-import org.apache.coyote.http11.upgrade.UpgradeProcessorBase;
  import org.apache.juli.logging.Log;
 -import org.apache.tomcat.InstanceManager;
  import org.apache.tomcat.util.ExceptionUtils;
  import org.apache.tomcat.util.collections.SynchronizedStack;
  import org.apache.tomcat.util.modeler.Registry;
-@@ -784,27 +779,6 @@
+@@ -785,27 +779,6 @@
  
  
      /**
@@ -6200,7 +6246,7 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProtocol.java b/src/main/jav
       * Create and configure a new Processor instance for the current protocol implementation.
       *
       * @return A fully configured Processor instance that is ready to use
-@@ -812,16 +786,6 @@
+@@ -813,16 +786,6 @@
      protected abstract Processor createProcessor();
  
  
@@ -6217,7 +6263,7 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProtocol.java b/src/main/jav
      // ----------------------------------------------------- JMX related methods
  
      /** The domain for JMX. */
-@@ -1249,7 +1213,7 @@
+@@ -1250,7 +1213,7 @@
              // dispatched. Because of delays in the dispatch process, the
              // timeout may no longer be required. Check here and avoid
              // unnecessary processing.
@@ -6226,8 +6272,18 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProtocol.java b/src/main/jav
                      processor.isAsync() && !processor.checkAsyncTimeoutGeneration())) {
                  // This is effectively a NO-OP
                  return SocketState.OPEN;
-@@ -1266,41 +1230,6 @@
+@@ -1265,51 +1228,8 @@
+                 return SocketState.CLOSED;
+             }
  
+-            /*
+-             * Tracks an HTTP upgrade for which the processor that was handling the HTTP request has been released but
+-             * the upgrade processor that takes ownership of the HttpUpgradeHandler has not yet been created. If
+-             * something goes wrong in that window there is no processor that cleanUpIfUpgrade() can use to find the
+-             * handler.
+-             */
+-            UpgradeToken pendingUpgradeToken = null;
+-
              try {
                  if (processor == null) {
 -                    String negotiatedProtocol = wrapper.getNegotiatedProtocol();
@@ -6268,7 +6324,7 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProtocol.java b/src/main/jav
                      processor = recycledProcessors.pop();
                      if (getLog().isTraceEnabled()) {
                          getLog().trace(sm.getString("abstractConnectionHandler.processorPop", processor));
-@@ -1314,70 +1243,7 @@
+@@ -1323,80 +1243,7 @@
                      }
                  }
  
@@ -6291,6 +6347,8 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProtocol.java b/src/main/jav
 -                            if (upgradeProtocol != null) {
 -                                // Release the Http11 processor to be re-used
 -                                release(processor);
+-                                // Make sure the released processor is not used or released again if the next step fails
+-                                processor = null;
 -                                // Create the upgrade processor
 -                                processor = upgradeProtocol.getProcessor(wrapper, getProtocol().getAdapter());
 -                            } else {
@@ -6305,8 +6363,16 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProtocol.java b/src/main/jav
 -                            HttpUpgradeHandler httpUpgradeHandler = upgradeToken.httpUpgradeHandler();
 -                            // Release the Http11 processor to be re-used
 -                            release(processor);
+-                            /*
+-                             * The released processor no longer references the upgrade token. Make sure it is not used
+-                             * or released again and that the handler is cleaned up if the next step fails.
+-                             */
+-                            processor = null;
+-                            pendingUpgradeToken = upgradeToken;
 -                            // Create the upgrade processor
 -                            processor = getProtocol().createUpgradeProcessor(wrapper, upgradeToken);
+-                            // The upgrade processor now owns the upgrade token
+-                            pendingUpgradeToken = null;
 -                            if (getLog().isTraceEnabled()) {
 -                                getLog().trace(
 -                                        sm.getString("abstractConnectionHandler.upgradeCreate", processor, wrapper));
@@ -6340,7 +6406,7 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProtocol.java b/src/main/jav
  
                  if (state == SocketState.LONG) {
                      // In the middle of processing a request/response. Keep the
-@@ -1398,37 +1264,13 @@
+@@ -1417,37 +1264,13 @@
                      // closed. If it works, the socket either be added to the
                      // poller (or equivalent) to await more data or processed
                      // if there are any pipe-lined requests remaining.
@@ -6380,40 +6446,73 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProtocol.java b/src/main/jav
                      release(processor);
                      processor = null;
                  }
-@@ -1477,9 +1319,6 @@
+@@ -1496,10 +1319,6 @@
                  getLog().error(sm.getString("abstractConnectionHandler.error"), t);
              }
  
 -            // Processors handling upgrades require additional clean-up
 -            // before release.
 -            cleanUpIfUpgrade(processor);
+-            cleanUpUpgradeToken(pendingUpgradeToken, false);
              // Make sure socket/processor is removed from the list of current
              // connections
              release(processor);
-@@ -1487,31 +1326,6 @@
+@@ -1507,63 +1326,6 @@
          }
  
  
 -        private void cleanUpIfUpgrade(Processor processor) {
 -            if (processor != null && processor.isUpgrade()) {
--                UpgradeToken upgradeToken = processor.getUpgradeToken();
--                HttpUpgradeHandler httpUpgradeHandler = upgradeToken.httpUpgradeHandler();
--                InstanceManager instanceManager = upgradeToken.instanceManager();
--                if (instanceManager == null) {
--                    httpUpgradeHandler.destroy();
--                } else {
--                    ClassLoader oldCL = upgradeToken.contextBind().bind(null);
+-                /*
+-                 * Only an upgrade processor means the upgrade has been completed and the handler initialised. If the
+-                 * processor is anything else (an HTTP processor that still holds the upgrade token) the upgrade was
+-                 * abandoned before the handler was initialised.
+-                 */
+-                cleanUpUpgradeToken(processor.getUpgradeToken(), processor instanceof UpgradeProcessorBase);
+-            }
+-        }
+-
+-
+-        /**
+-         * Clean up the handler for an upgrade.
+-         *
+-         * @param upgradeToken The upgrade token for the upgrade
+-         * @param initialised  Has the handler been (or at least started to be) initialised? {@link
+-         *                         HttpUpgradeHandler#destroy()} must not be called if it has not as handlers may rely
+-         *                         on state set during initialisation.
+-         */
+-        private void cleanUpUpgradeToken(UpgradeToken upgradeToken, boolean initialised) {
+-            if (upgradeToken == null) {
+-                return;
+-            }
+-            HttpUpgradeHandler httpUpgradeHandler = upgradeToken.httpUpgradeHandler();
+-            InstanceManager instanceManager = upgradeToken.instanceManager();
+-            ClassLoader oldCL = null;
+-            if (instanceManager != null) {
+-                oldCL = upgradeToken.contextBind().bind(null);
+-            }
+-            try {
+-                if (initialised) {
+-                    /*
+-                     * An exception here must not prevent the rest of the clean-up or the release of the processor
+-                     * which is what de-registers it (and its statistics).
+-                     */
 -                    try {
 -                        httpUpgradeHandler.destroy();
--                    } finally {
--                        try {
--                            instanceManager.destroyInstance(httpUpgradeHandler);
--                        } catch (Throwable t) {
--                            ExceptionUtils.handleThrowable(t);
--                            getLog().error(sm.getString("abstractConnectionHandler.error"), t);
--                        }
--                        upgradeToken.contextBind().unbind(oldCL);
+-                    } catch (Throwable t) {
+-                        ExceptionUtils.handleThrowable(t);
+-                        getLog().error(sm.getString("abstractConnectionHandler.upgradeDestroyFail"), t);
 -                    }
+-                }
+-            } finally {
+-                if (instanceManager != null) {
+-                    try {
+-                        instanceManager.destroyInstance(httpUpgradeHandler);
+-                    } catch (Throwable t) {
+-                        ExceptionUtils.handleThrowable(t);
+-                        getLog().error(sm.getString("abstractConnectionHandler.error"), t);
+-                    }
+-                    upgradeToken.contextBind().unbind(oldCL);
 -                }
 -            }
 -        }
@@ -6422,7 +6521,7 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProtocol.java b/src/main/jav
          /**
           * Performs a long poll on the socket.
           *
-@@ -1539,25 +1353,9 @@
+@@ -1591,25 +1353,9 @@
          private void release(Processor processor) {
              if (processor != null) {
                  processor.recycle();
@@ -6451,7 +6550,7 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProtocol.java b/src/main/jav
                  }
              }
          }
-@@ -1571,7 +1369,6 @@
+@@ -1623,7 +1369,6 @@
          @Override
          public void release(SocketWrapperBase<S> socketWrapper) {
              Processor processor = (Processor) socketWrapper.takeCurrentProcessor();
@@ -6460,8 +6559,8 @@ diff -ruN a/src/main/java/org/apache/coyote/AbstractProtocol.java b/src/main/jav
          }
  
 diff -ruN a/src/main/java/org/apache/coyote/ActionCode.java b/src/main/java/org/apache/coyote/ActionCode.java
---- a/src/main/java/org/apache/coyote/ActionCode.java	2026-11-11 21:33:31.000000000 +0900
-+++ b/src/main/java/org/apache/coyote/ActionCode.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/coyote/ActionCode.java	2026-12-04 03:06:06.000000000 +0900
++++ b/src/main/java/org/apache/coyote/ActionCode.java	2026-12-04 03:00:15.000000000 +0900
 @@ -86,16 +86,6 @@
      REQ_PEER_ADDR_ATTRIBUTE,
  
@@ -6492,8 +6591,8 @@ diff -ruN a/src/main/java/org/apache/coyote/ActionCode.java b/src/main/java/org/
       */
      NB_READ_INTEREST,
 diff -ruN a/src/main/java/org/apache/coyote/Processor.java b/src/main/java/org/apache/coyote/Processor.java
---- a/src/main/java/org/apache/coyote/Processor.java	2026-11-11 21:33:34.000000000 +0900
-+++ b/src/main/java/org/apache/coyote/Processor.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/coyote/Processor.java	2026-12-04 03:06:09.000000000 +0900
++++ b/src/main/java/org/apache/coyote/Processor.java	2026-12-04 03:02:13.000000000 +0900
 @@ -17,10 +17,8 @@
  package org.apache.coyote;
  
@@ -6528,8 +6627,8 @@ diff -ruN a/src/main/java/org/apache/coyote/Processor.java b/src/main/java/org/a
       * Checks if the Processor is in async state.
       *
       * @return {@code true} if the Processor state is async, otherwise {@code false}
-@@ -90,22 +72,6 @@
-     void recycle();
+@@ -103,22 +85,6 @@
+     }
  
      /**
 -     * Set the SSL information for this HTTP connection.
@@ -6552,8 +6651,8 @@ diff -ruN a/src/main/java/org/apache/coyote/Processor.java b/src/main/java/org/a
       * intended to enable processors that use multiplexed connections to prevent further 'streams' being added to an
       * existing multiplexed connection.
 diff -ruN a/src/main/java/org/apache/coyote/ProtocolHandler.java b/src/main/java/org/apache/coyote/ProtocolHandler.java
---- a/src/main/java/org/apache/coyote/ProtocolHandler.java	2026-11-11 21:33:34.000000000 +0900
-+++ b/src/main/java/org/apache/coyote/ProtocolHandler.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/coyote/ProtocolHandler.java	2026-12-04 03:06:09.000000000 +0900
++++ b/src/main/java/org/apache/coyote/ProtocolHandler.java	2026-12-04 03:00:19.000000000 +0900
 @@ -20,7 +20,6 @@
  import java.util.concurrent.Executor;
  import java.util.concurrent.ScheduledExecutorService;
@@ -6633,8 +6732,8 @@ diff -ruN a/src/main/java/org/apache/coyote/ProtocolHandler.java b/src/main/java
  
  
 diff -ruN a/src/main/java/org/apache/coyote/http11/AbstractHttp11Protocol.java b/src/main/java/org/apache/coyote/http11/AbstractHttp11Protocol.java
---- a/src/main/java/org/apache/coyote/http11/AbstractHttp11Protocol.java	2026-11-11 21:33:32.000000000 +0900
-+++ b/src/main/java/org/apache/coyote/http11/AbstractHttp11Protocol.java	2026-11-11 21:28:51.000000000 +0900
+--- a/src/main/java/org/apache/coyote/http11/AbstractHttp11Protocol.java	2026-12-04 03:06:07.000000000 +0900
++++ b/src/main/java/org/apache/coyote/http11/AbstractHttp11Protocol.java	2026-12-04 03:00:16.000000000 +0900
 @@ -17,41 +17,22 @@
  package org.apache.coyote.http11;
  
@@ -7041,8 +7140,8 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/AbstractHttp11Protocol.java b
 -    }
  }
 diff -ruN a/src/main/java/org/apache/coyote/http11/Http11InputBuffer.java b/src/main/java/org/apache/coyote/http11/Http11InputBuffer.java
---- a/src/main/java/org/apache/coyote/http11/Http11InputBuffer.java	2026-11-11 21:33:32.000000000 +0900
-+++ b/src/main/java/org/apache/coyote/http11/Http11InputBuffer.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/coyote/http11/Http11InputBuffer.java	2026-12-04 03:06:07.000000000 +0900
++++ b/src/main/java/org/apache/coyote/http11/Http11InputBuffer.java	2026-12-04 03:00:18.000000000 +0900
 @@ -51,9 +51,6 @@
      private static final StringManager sm = StringManager.getManager(Http11InputBuffer.class);
  
@@ -7091,8 +7190,8 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/Http11InputBuffer.java b/src/
      boolean isChunking() {
          for (int i = 0; i <= lastActiveFilter; i++) {
 diff -ruN a/src/main/java/org/apache/coyote/http11/Http11NioProtocol.java b/src/main/java/org/apache/coyote/http11/Http11NioProtocol.java
---- a/src/main/java/org/apache/coyote/http11/Http11NioProtocol.java	2026-11-11 21:33:32.000000000 +0900
-+++ b/src/main/java/org/apache/coyote/http11/Http11NioProtocol.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/coyote/http11/Http11NioProtocol.java	2026-12-04 03:06:07.000000000 +0900
++++ b/src/main/java/org/apache/coyote/http11/Http11NioProtocol.java	2026-12-04 03:00:18.000000000 +0900
 @@ -95,10 +95,6 @@
  
      @Override
@@ -7106,8 +7205,8 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/Http11NioProtocol.java b/src/
      }
  }
 diff -ruN a/src/main/java/org/apache/coyote/http11/Http11Processor.java b/src/main/java/org/apache/coyote/http11/Http11Processor.java
---- a/src/main/java/org/apache/coyote/http11/Http11Processor.java	2026-11-11 21:33:32.000000000 +0900
-+++ b/src/main/java/org/apache/coyote/http11/Http11Processor.java	2026-11-11 21:30:22.000000000 +0900
+--- a/src/main/java/org/apache/coyote/http11/Http11Processor.java	2026-12-04 03:06:07.000000000 +0900
++++ b/src/main/java/org/apache/coyote/http11/Http11Processor.java	2026-12-04 03:02:56.000000000 +0900
 @@ -18,7 +18,6 @@
  
  import java.io.IOException;
@@ -7156,7 +7255,7 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/Http11Processor.java b/src/ma
       * Sendfile data.
       */
      private SendfileDataBase sendfileData = null;
-@@ -271,16 +258,14 @@
+@@ -271,7 +258,7 @@
          boolean keptAlive = false;
          SendfileState sendfileState = SendfileState.DONE;
  
@@ -7165,17 +7264,18 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/Http11Processor.java b/src/ma
                  sendfileState == SendfileState.DONE && !protocol.isPaused()) {
  
              // Parsing the request header
-             try {
-                 if (!inputBuffer.parseRequestLine(keptAlive, protocol.getConnectionTimeout(),
-                         protocol.getKeepAliveTimeout())) {
--                    if (inputBuffer.getParsingRequestLinePhase() == -1) {
--                        return SocketState.UPGRADING;
--                    } else if (handleIncompleteRequestLineRead()) {
-+                    if (handleIncompleteRequestLineRead()) {
-                         break;
+@@ -279,9 +266,7 @@
+                 try {
+                     if (!inputBuffer.parseRequestLine(keptAlive, protocol.getConnectionTimeout(),
+                             protocol.getKeepAliveTimeout())) {
+-                        if (inputBuffer.getParsingRequestLinePhase() == -1) {
+-                            return SocketState.UPGRADING;
+-                        } else if (handleIncompleteRequestLineRead()) {
++                        if (handleIncompleteRequestLineRead()) {
+                             break;
+                         }
                      }
-                 }
-@@ -337,52 +322,6 @@
+@@ -350,52 +335,6 @@
                  setErrorState(ErrorState.CLOSE_CLEAN, t);
              }
  
@@ -7228,7 +7328,7 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/Http11Processor.java b/src/ma
              if (getErrorState().isIoAllowed()) {
                  // Setting up filters, and parse some request headers
                  rp.setStage(org.apache.coyote.Constants.STAGE_PREPARE);
-@@ -484,8 +423,6 @@
+@@ -497,8 +436,6 @@
              return SocketState.CLOSED;
          } else if (isAsync()) {
              return SocketState.LONG;
@@ -7237,7 +7337,7 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/Http11Processor.java b/src/ma
          } else {
              if (sendfileState == SendfileState.PENDING) {
                  return SocketState.SENDFILE;
-@@ -504,48 +441,6 @@
+@@ -517,48 +454,6 @@
      }
  
  
@@ -7286,7 +7386,7 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/Http11Processor.java b/src/ma
      @Override
      protected final void setSocketWrapper(SocketWrapperBase<?> socketWrapper) {
          super.setSocketWrapper(socketWrapper);
-@@ -554,44 +449,6 @@
+@@ -567,44 +462,6 @@
      }
  
  
@@ -7331,7 +7431,7 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/Http11Processor.java b/src/ma
      private boolean handleIncompleteRequestLineRead() {
          // Haven't finished reading the request so keep the socket
          // open
-@@ -689,9 +546,6 @@
+@@ -702,9 +559,6 @@
       */
      private void prepareRequest() throws IOException {
  
@@ -7341,7 +7441,7 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/Http11Processor.java b/src/ma
  
          MimeHeaders headers = request.getMimeHeaders();
  
-@@ -838,10 +692,6 @@
+@@ -851,10 +705,6 @@
          // Validate host name and extract port if present
          parseHost(hostValueMB);
  
@@ -7352,7 +7452,23 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/Http11Processor.java b/src/ma
  
          if (!getErrorState().isIoAllowed()) {
              getAdapter().log(request, response, 0);
-@@ -1109,19 +959,6 @@
+@@ -1077,12 +927,9 @@
+             keepAlive = false;
+         }
+         if (!keepAlive) {
+-            /*
+-             * Avoid adding the close header twice. Do not add it to a response that switches protocols. The connection
+-             * is not going to be closed, it is going to be used for the new protocol and the Connection header that is
+-             * required for the protocol switch is already present.
+-             */
+-            if (!connectionClosePresent && statusCode != HttpServletResponse.SC_SWITCHING_PROTOCOLS) {
++            // Avoid adding the close header twice. HTTP Upgrade is not supported so a response never switches
++            // protocols on this connection.
++            if (!connectionClosePresent) {
+                 headers.addValue(Constants.CONNECTION).setString(Constants.CLOSE);
+             }
+         } else if (!getErrorState().isError()) {
+@@ -1129,23 +976,6 @@
              headers.setValue("Server").setString(server);
          }
  
@@ -7367,12 +7483,43 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/Http11Processor.java b/src/ma
 -            if (!getErrorState().isError()) {
 -                setErrorState(ErrorState.CLOSE_CLEAN, null);
 -            }
+-            if (!keepAlive && !isConnectionToken(headers, Constants.CLOSE)) {
+-                // The close header was not added above because the response was expected to be a protocol switch
+-                headers.addValue(Constants.CONNECTION).setString(Constants.CLOSE);
+-            }
 -        }
 -
          writeHeaders(response.getStatus(), headers);
  
          outputBuffer.commit();
-@@ -1371,36 +1208,6 @@
+@@ -1251,26 +1081,6 @@
+ 
+     @Override
+     protected SocketState dispatchEndRequest() {
+-        if (isUpgrade()) {
+-            if (protocol.isPaused()) {
+-                /*
+-                 * As when the upgrade is requested outside of asynchronous processing, the connection is closed rather
+-                 * than upgraded if the protocol is paused. The HttpUpgradeHandler is destroyed as part of closing the
+-                 * connection.
+-                 */
+-                return SocketState.CLOSED;
+-            }
+-            /*
+-             * The upgrade was requested during asynchronous processing. Whether keep-alive is enabled is irrelevant as
+-             * the connection is being handed over to the upgrade processor, as it is when the upgrade is requested
+-             * outside of asynchronous processing. Finish the request so any unread request body is swallowed and any
+-             * pipelined (or upgraded protocol) data is retained as leftover input.
+-             */
+-            endRequest();
+-            inputBuffer.nextRequest();
+-            outputBuffer.nextRequest();
+-            return SocketState.UPGRADING;
+-        }
+         if (!keepAlive || protocol.isPaused()) {
+             return SocketState.CLOSED;
+         } else {
+@@ -1419,36 +1229,6 @@
  
  
      @Override
@@ -7409,7 +7556,7 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/Http11Processor.java b/src/ma
      protected final boolean isRequestBodyFullyRead() {
          return inputBuffer.isFinished();
      }
-@@ -1419,32 +1226,6 @@
+@@ -1467,32 +1247,6 @@
  
  
      @Override
@@ -7442,7 +7589,7 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/Http11Processor.java b/src/ma
      protected boolean isTrailerFieldsReady() {
          if (inputBuffer.isChunking()) {
              return inputBuffer.isFinished();
-@@ -1512,10 +1293,8 @@
+@@ -1563,10 +1317,8 @@
          super.recycle();
          inputBuffer.recycle();
          outputBuffer.recycle();
@@ -7454,8 +7601,8 @@ diff -ruN a/src/main/java/org/apache/coyote/http11/Http11Processor.java b/src/ma
  
  
 diff -ruN a/src/main/java/org/apache/el/ExpressionFactoryImpl.java b/src/main/java/org/apache/el/ExpressionFactoryImpl.java
---- a/src/main/java/org/apache/el/ExpressionFactoryImpl.java	2026-11-11 21:33:34.000000000 +0900
-+++ b/src/main/java/org/apache/el/ExpressionFactoryImpl.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/el/ExpressionFactoryImpl.java	2026-12-04 03:06:09.000000000 +0900
++++ b/src/main/java/org/apache/el/ExpressionFactoryImpl.java	2026-12-04 03:00:20.000000000 +0900
 @@ -31,7 +31,7 @@
  /**
   * Implementation of {@link jakarta.el.ExpressionFactory}.
@@ -7466,8 +7613,8 @@ diff -ruN a/src/main/java/org/apache/el/ExpressionFactoryImpl.java b/src/main/ja
  
      /**
 diff -ruN a/src/main/java/org/apache/juli/logging/LogFactory.java b/src/main/java/org/apache/juli/logging/LogFactory.java
---- a/src/main/java/org/apache/juli/logging/LogFactory.java	2026-11-11 21:33:42.000000000 +0900
-+++ b/src/main/java/org/apache/juli/logging/LogFactory.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/juli/logging/LogFactory.java	2026-12-04 03:06:15.000000000 +0900
++++ b/src/main/java/org/apache/juli/logging/LogFactory.java	2026-12-04 03:00:40.000000000 +0900
 @@ -29,8 +29,6 @@
  import java.util.ServiceLoader;
  import java.util.logging.LogManager;
@@ -7487,8 +7634,8 @@ diff -ruN a/src/main/java/org/apache/juli/logging/LogFactory.java b/src/main/jav
  
      private static final LogFactory singleton = new LogFactory();
 diff -ruN a/src/main/java/org/apache/tomcat/util/net/AbstractEndpoint.java b/src/main/java/org/apache/tomcat/util/net/AbstractEndpoint.java
---- a/src/main/java/org/apache/tomcat/util/net/AbstractEndpoint.java	2026-11-11 21:33:56.000000000 +0900
-+++ b/src/main/java/org/apache/tomcat/util/net/AbstractEndpoint.java	2026-11-11 21:28:52.000000000 +0900
+--- a/src/main/java/org/apache/tomcat/util/net/AbstractEndpoint.java	2026-12-04 03:06:23.000000000 +0900
++++ b/src/main/java/org/apache/tomcat/util/net/AbstractEndpoint.java	2026-12-04 03:02:08.000000000 +0900
 @@ -21,45 +21,26 @@
  import java.net.InetSocketAddress;
  import java.net.NetworkInterface;
@@ -7535,7 +7682,7 @@ diff -ruN a/src/main/java/org/apache/tomcat/util/net/AbstractEndpoint.java b/src
  import org.apache.tomcat.util.res.StringManager;
  import org.apache.tomcat.util.threads.LimitLatch;
  import org.apache.tomcat.util.threads.ResizableExecutor;
-@@ -314,642 +295,6 @@
+@@ -314,648 +295,6 @@
          return new HashSet<>(connections.values());
      }
  
@@ -8169,16 +8316,22 @@ diff -ruN a/src/main/java/org/apache/tomcat/util/net/AbstractEndpoint.java b/src
 -        if (protocolHostName != null && protocolHostName.endsWith(".")) {
 -            protocolHostName = protocolHostName.substring(0, protocolHostName.length() - 1);
 -        }
+-        /*
+-         * String.toLowerCase(Locale.ENGLISH) has slightly different behaviour to String.equalsIgnoreCase(String) so for
+-         * consistency convert both host names to lower case first.
+-         */
+-        String lcProtocolHostName = protocolHostName != null ? protocolHostName.toLowerCase(Locale.ENGLISH) : null;
+-        String lcSniHostName = sniHostName != null ? sniHostName.toLowerCase(Locale.ENGLISH) : null;
+-
 -        return (!strictSni || !isSSLEnabled()
--                || (sniHostName != null && sniHostName.equalsIgnoreCase(protocolHostName))
--                || getSSLHostConfig(sniHostName) == getSSLHostConfig(
--                        protocolHostName != null ? protocolHostName.toLowerCase(Locale.ENGLISH) : null));
+-                || (lcSniHostName != null && lcSniHostName.equals(lcProtocolHostName))
+-                || getSSLHostConfig(lcSniHostName) == getSSLHostConfig(lcProtocolHostName));
 -    }
 -
  
      /**
       * Has the user requested that send file be used where possible?
-@@ -1434,26 +779,12 @@
+@@ -1440,26 +779,12 @@
      }
  
      /**
@@ -8208,7 +8361,7 @@ diff -ruN a/src/main/java/org/apache/tomcat/util/net/AbstractEndpoint.java b/src
      }
  
      /**
-@@ -1762,32 +1093,6 @@
+@@ -1768,32 +1093,6 @@
      }
  
  
@@ -8241,7 +8394,7 @@ diff -ruN a/src/main/java/org/apache/tomcat/util/net/AbstractEndpoint.java b/src
  
      /**
       * Handling of accepted sockets.
-@@ -2204,15 +1509,7 @@
+@@ -2210,15 +1509,7 @@
       * @throws Exception If an error occurs during unbinding
       */
      public void unbind() throws Exception {
@@ -8258,7 +8411,7 @@ diff -ruN a/src/main/java/org/apache/tomcat/util/net/AbstractEndpoint.java b/src
      }
  
      /**
-@@ -2263,57 +1560,6 @@
+@@ -2269,57 +1560,6 @@
              socketProperties.setObjectName(socketPropertiesOname);
              Registry.getRegistry(null).registerComponent(socketProperties, socketPropertiesOname, null);
  
@@ -8316,7 +8469,7 @@ diff -ruN a/src/main/java/org/apache/tomcat/util/net/AbstractEndpoint.java b/src
          }
      }
  
-@@ -2403,9 +1649,6 @@
+@@ -2409,9 +1649,6 @@
              Registry registry = Registry.getRegistry(null);
              registry.unregisterComponent(oname);
              registry.unregisterComponent(socketProperties.getObjectName());
@@ -8326,7 +8479,7 @@ diff -ruN a/src/main/java/org/apache/tomcat/util/net/AbstractEndpoint.java b/src
          }
      }
  
-@@ -2418,15 +1661,6 @@
+@@ -2424,15 +1661,6 @@
      protected abstract Log getLog();
  
      /**
@@ -8343,8 +8496,8 @@ diff -ruN a/src/main/java/org/apache/tomcat/util/net/AbstractEndpoint.java b/src
       *
       * @return The connection latch, or null if connection counting is disabled
 diff -ruN a/src/main/java/org/apache/tomcat/util/net/NioEndpoint.java b/src/main/java/org/apache/tomcat/util/net/NioEndpoint.java
---- a/src/main/java/org/apache/tomcat/util/net/NioEndpoint.java	2026-11-11 21:33:56.000000000 +0900
-+++ b/src/main/java/org/apache/tomcat/util/net/NioEndpoint.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/tomcat/util/net/NioEndpoint.java	2026-12-04 03:06:24.000000000 +0900
++++ b/src/main/java/org/apache/tomcat/util/net/NioEndpoint.java	2026-12-04 03:01:04.000000000 +0900
 @@ -55,7 +55,6 @@
  import java.util.concurrent.TimeUnit;
  import java.util.concurrent.atomic.AtomicLong;
@@ -8457,8 +8610,8 @@ diff -ruN a/src/main/java/org/apache/tomcat/util/net/NioEndpoint.java b/src/main
          @Override
          public void setAppReadBufHandler(ApplicationBufferHandler handler) {
 diff -ruN a/src/main/java/org/apache/tomcat/util/net/SocketWrapperBase.java b/src/main/java/org/apache/tomcat/util/net/SocketWrapperBase.java
---- a/src/main/java/org/apache/tomcat/util/net/SocketWrapperBase.java	2026-11-11 21:33:58.000000000 +0900
-+++ b/src/main/java/org/apache/tomcat/util/net/SocketWrapperBase.java	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/java/org/apache/tomcat/util/net/SocketWrapperBase.java	2026-12-04 03:06:25.000000000 +0900
++++ b/src/main/java/org/apache/tomcat/util/net/SocketWrapperBase.java	2026-12-04 03:01:05.000000000 +0900
 @@ -1029,24 +1029,6 @@
       */
      public abstract SendfileState processSendfile(SendfileDataBase sendfileData);
@@ -8485,8 +8638,8 @@ diff -ruN a/src/main/java/org/apache/tomcat/util/net/SocketWrapperBase.java b/sr
      // ------------------------------------------------------- NIO 2 style APIs
  
 diff -ruN a/src/main/resources/org/apache/catalina/connector/LocalStrings.properties b/src/main/resources/org/apache/catalina/connector/LocalStrings.properties
---- a/src/main/resources/org/apache/catalina/connector/LocalStrings.properties	2026-11-11 21:34:06.000000000 +0900
-+++ b/src/main/resources/org/apache/catalina/connector/LocalStrings.properties	2026-11-11 21:31:14.000000000 +0900
+--- a/src/main/resources/org/apache/catalina/connector/LocalStrings.properties	2026-12-04 03:06:30.000000000 +0900
++++ b/src/main/resources/org/apache/catalina/connector/LocalStrings.properties	2026-12-04 03:02:08.000000000 +0900
 @@ -49,7 +49,6 @@
  coyoteOutputStream.null=The output buffer object has been recycled and is no longer associated with this facade
  
@@ -8495,16 +8648,19 @@ diff -ruN a/src/main/resources/org/apache/catalina/connector/LocalStrings.proper
  coyoteRequest.attributeEvent=Exception thrown by attributes event listener
  coyoteRequest.authenticate.ise=Cannot call authenticate() after the response has been committed
  coyoteRequest.changeSessionId=Cannot change session ID. There is no session associated with this request.
-@@ -72,8 +71,6 @@
+@@ -72,11 +71,6 @@
  coyoteRequest.setAttribute.namenull=Cannot call setAttribute with a null name
  coyoteRequest.tooManyLocales=More than the maximum allowed number of locales, [{0}], were detected. Use the maxLocaleCount attribute of the connector to resolve this if the application should accept more locales.
  coyoteRequest.trailersNotReady=It is illegal to call getTrailerFields() before isTrailerFieldsReady() has returned true
--coyoteRequest.upgradeAfterAsync=Unable to upgrade the request because async processing has been started
+-coyoteRequest.upgradeAfterAsyncEnd=Unable to upgrade the request because async processing is completing or dispatching. The request must be upgraded before AsyncContext.complete() or AsyncContext.dispatch() is called
+-coyoteRequest.upgradeAfterAsyncError=Unable to upgrade the request because an error has occurred during async processing
 -coyoteRequest.upgradeAfterCommit=Unable to upgrade the request because the response has been committed
+-coyoteRequest.upgradeAfterUpgrade=Unable to upgrade the request because upgrade() has already been called for this request
+-coyoteRequest.upgradeHandlerDestroyFail=Failed to destroy the HttpUpgradeHandler instance after the request could not be upgraded
  coyoteRequest.uploadCreate=Creating the temporary upload location [{0}] as it is required by the servlet [{1}]
  coyoteRequest.uploadCreateFail=Failed to create the upload location [{0}]
  coyoteRequest.uploadLocationInvalid=The temporary upload location [{0}] is not valid
-@@ -108,3 +105,6 @@
+@@ -111,3 +105,6 @@
  response.sendRedirectFail=Failed to redirect to [{0}]
  
  responseFacade.nullResponse=The response object has been recycled and is no longer associated with this facade
@@ -8512,8 +8668,8 @@ diff -ruN a/src/main/resources/org/apache/catalina/connector/LocalStrings.proper
 +coyoteRequest.upgrade.notSupported=HTTP Upgrade (including WebSocket and h2c) is not supported by this hardened Tomcat build
 +coyoteConnector.tlsNotSupported=TLS (SSLEnabled=true) is not supported by this hardened Tomcat build. Terminate TLS in a reverse proxy in front of this server.
 diff -ruN a/src/main/resources/org/apache/catalina/connector/mbeans-descriptors.xml b/src/main/resources/org/apache/catalina/connector/mbeans-descriptors.xml
---- a/src/main/resources/org/apache/catalina/connector/mbeans-descriptors.xml	2026-11-11 21:34:06.000000000 +0900
-+++ b/src/main/resources/org/apache/catalina/connector/mbeans-descriptors.xml	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/catalina/connector/mbeans-descriptors.xml	2026-12-04 03:06:30.000000000 +0900
++++ b/src/main/resources/org/apache/catalina/connector/mbeans-descriptors.xml	2026-12-04 03:01:19.000000000 +0900
 @@ -43,9 +43,6 @@
            description="The IP address on which to bind"
                   type="java.lang.String"/>
@@ -8573,8 +8729,8 @@ diff -ruN a/src/main/resources/org/apache/catalina/connector/mbeans-descriptors.
      <attribute   name="stateName"
            description="The name of the LifecycleState that this component is currently in"
 diff -ruN a/src/main/resources/org/apache/catalina/core/LocalStrings.properties b/src/main/resources/org/apache/catalina/core/LocalStrings.properties
---- a/src/main/resources/org/apache/catalina/core/LocalStrings.properties	2026-11-11 21:34:06.000000000 +0900
-+++ b/src/main/resources/org/apache/catalina/core/LocalStrings.properties	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/catalina/core/LocalStrings.properties	2026-12-04 03:06:30.000000000 +0900
++++ b/src/main/resources/org/apache/catalina/core/LocalStrings.properties	2026-12-04 03:01:20.000000000 +0900
 @@ -252,6 +252,8 @@
  standardContext.resourcesStart=Error starting static Resources
  standardContext.resourcesStop=Error stopping static Resources
@@ -8593,8 +8749,8 @@ diff -ruN a/src/main/resources/org/apache/catalina/core/LocalStrings.properties 
  standardServer.storeConfig.contextError=Error storing context [{0}] configuration
  standardServer.storeConfig.error=Error storing server configuration
 diff -ruN a/src/main/resources/org/apache/catalina/core/mbeans-descriptors.xml b/src/main/resources/org/apache/catalina/core/mbeans-descriptors.xml
---- a/src/main/resources/org/apache/catalina/core/mbeans-descriptors.xml	2026-11-11 21:34:07.000000000 +0900
-+++ b/src/main/resources/org/apache/catalina/core/mbeans-descriptors.xml	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/catalina/core/mbeans-descriptors.xml	2026-12-04 03:06:30.000000000 +0900
++++ b/src/main/resources/org/apache/catalina/core/mbeans-descriptors.xml	2026-12-04 03:01:21.000000000 +0900
 @@ -43,25 +43,7 @@
  
    </mbean>
@@ -8663,8 +8819,8 @@ diff -ruN a/src/main/resources/org/apache/catalina/core/mbeans-descriptors.xml b
      <attribute name="startChildren"
                 description="Will children be started automatically when they are added?"
 diff -ruN a/src/main/resources/org/apache/catalina/deploy/LocalStrings.properties b/src/main/resources/org/apache/catalina/deploy/LocalStrings.properties
---- a/src/main/resources/org/apache/catalina/deploy/LocalStrings.properties	2026-11-11 21:34:07.000000000 +0900
-+++ b/src/main/resources/org/apache/catalina/deploy/LocalStrings.properties	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/catalina/deploy/LocalStrings.properties	2026-12-04 03:06:30.000000000 +0900
++++ b/src/main/resources/org/apache/catalina/deploy/LocalStrings.properties	2026-12-04 03:01:21.000000000 +0900
 @@ -24,5 +24,6 @@
  namingResources.ejbLookupLink=The EJB reference [{0}] specifies both a ejb-link and a lookup-name
  namingResources.envEntryLookupValue=The environment entry [{0}] specifies both a lookup-name and a value
@@ -8673,8 +8829,8 @@ diff -ruN a/src/main/resources/org/apache/catalina/deploy/LocalStrings.propertie
  namingResources.mbeanDestroyFail=Failed to destroy MBean for naming resource [{0}]
  namingResources.resourceTypeFail=The JNDI resource named [{0}] is of type [{1}] but the type is inconsistent with the type(s) of the injection target(s) configured for that resource
 diff -ruN a/src/main/resources/org/apache/catalina/deploy/mbeans-descriptors.xml b/src/main/resources/org/apache/catalina/deploy/mbeans-descriptors.xml
---- a/src/main/resources/org/apache/catalina/deploy/mbeans-descriptors.xml	2026-11-11 21:34:07.000000000 +0900
-+++ b/src/main/resources/org/apache/catalina/deploy/mbeans-descriptors.xml	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/catalina/deploy/mbeans-descriptors.xml	2026-12-04 03:06:31.000000000 +0900
++++ b/src/main/resources/org/apache/catalina/deploy/mbeans-descriptors.xml	2026-12-04 03:01:22.000000000 +0900
 @@ -21,7 +21,6 @@
  <mbeans-descriptors>
  
@@ -8684,8 +8840,8 @@ diff -ruN a/src/main/resources/org/apache/catalina/deploy/mbeans-descriptors.xml
                         Jakarta EE Naming Context and their associated
                         JNDI context"
 diff -ruN a/src/main/resources/org/apache/catalina/mbeans/mbeans-descriptors.xml b/src/main/resources/org/apache/catalina/mbeans/mbeans-descriptors.xml
---- a/src/main/resources/org/apache/catalina/mbeans/mbeans-descriptors.xml	2026-11-11 21:34:09.000000000 +0900
-+++ b/src/main/resources/org/apache/catalina/mbeans/mbeans-descriptors.xml	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/catalina/mbeans/mbeans-descriptors.xml	2026-12-04 03:06:32.000000000 +0900
++++ b/src/main/resources/org/apache/catalina/mbeans/mbeans-descriptors.xml	2026-12-04 03:01:26.000000000 +0900
 @@ -20,298 +20,4 @@
     "http://jakarta.apache.org/commons/dtds/mbeans-descriptors.dtd">
  <mbeans-descriptors>
@@ -8986,8 +9142,8 @@ diff -ruN a/src/main/resources/org/apache/catalina/mbeans/mbeans-descriptors.xml
 -
  </mbeans-descriptors>
 diff -ruN a/src/main/resources/org/apache/catalina/mbeans-descriptors.xml b/src/main/resources/org/apache/catalina/mbeans-descriptors.xml
---- a/src/main/resources/org/apache/catalina/mbeans-descriptors.xml	2026-11-11 21:34:09.000000000 +0900
-+++ b/src/main/resources/org/apache/catalina/mbeans-descriptors.xml	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/catalina/mbeans-descriptors.xml	2026-12-04 03:06:32.000000000 +0900
++++ b/src/main/resources/org/apache/catalina/mbeans-descriptors.xml	2026-12-04 03:01:26.000000000 +0900
 @@ -20,154 +20,4 @@
     "http://jakarta.apache.org/commons/dtds/mbeans-descriptors.dtd">
  <mbeans-descriptors>
@@ -9144,8 +9300,8 @@ diff -ruN a/src/main/resources/org/apache/catalina/mbeans-descriptors.xml b/src/
 -
  </mbeans-descriptors>
 diff -ruN a/src/main/resources/org/apache/catalina/servlets/LocalStrings.properties b/src/main/resources/org/apache/catalina/servlets/LocalStrings.properties
---- a/src/main/resources/org/apache/catalina/servlets/LocalStrings.properties	2026-11-11 21:34:09.000000000 +0900
-+++ b/src/main/resources/org/apache/catalina/servlets/LocalStrings.properties	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/catalina/servlets/LocalStrings.properties	2026-12-04 03:06:32.000000000 +0900
++++ b/src/main/resources/org/apache/catalina/servlets/LocalStrings.properties	2026-12-04 03:01:27.000000000 +0900
 @@ -46,6 +46,8 @@
  defaultServlet.blockExternalEntity=Blocked access to external entity with publicId [{0}] and systemId [{0}]
  defaultServlet.blockExternalEntity2=Blocked access to external entity with name [{0}], publicId [{1}], baseURI [{2}] and systemId [{3}]
@@ -9156,8 +9312,8 @@ diff -ruN a/src/main/resources/org/apache/catalina/servlets/LocalStrings.propert
  defaultServlet.directory.parent=Up To [{0}]
  defaultServlet.directory.title=Directory Listing For [{0}]
 diff -ruN a/src/main/resources/org/apache/catalina/session/LocalStrings.properties b/src/main/resources/org/apache/catalina/session/LocalStrings.properties
---- a/src/main/resources/org/apache/catalina/session/LocalStrings.properties	2026-11-11 21:34:10.000000000 +0900
-+++ b/src/main/resources/org/apache/catalina/session/LocalStrings.properties	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/catalina/session/LocalStrings.properties	2026-12-04 03:06:32.000000000 +0900
++++ b/src/main/resources/org/apache/catalina/session/LocalStrings.properties	2026-12-04 03:01:28.000000000 +0900
 @@ -82,6 +82,7 @@
  standardManager.unloading.nosessions=No persisted sessions to unload
  
@@ -9167,8 +9323,8 @@ diff -ruN a/src/main/resources/org/apache/catalina/session/LocalStrings.properti
  standardSession.getAccessor.ise=getAccessor: Session already invalidated
  standardSession.getAttribute.ise=getAttribute: Session already invalidated
 diff -ruN a/src/main/resources/org/apache/catalina/session/mbeans-descriptors.xml b/src/main/resources/org/apache/catalina/session/mbeans-descriptors.xml
---- a/src/main/resources/org/apache/catalina/session/mbeans-descriptors.xml	2026-11-11 21:34:10.000000000 +0900
-+++ b/src/main/resources/org/apache/catalina/session/mbeans-descriptors.xml	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/catalina/session/mbeans-descriptors.xml	2026-12-04 03:06:33.000000000 +0900
++++ b/src/main/resources/org/apache/catalina/session/mbeans-descriptors.xml	2026-12-04 03:01:29.000000000 +0900
 @@ -60,13 +60,7 @@
                   type="java.lang.String"
              writeable="false"/>
@@ -9386,8 +9542,8 @@ diff -ruN a/src/main/resources/org/apache/catalina/session/mbeans-descriptors.xm
  
  </mbeans-descriptors>
 diff -ruN a/src/main/resources/org/apache/catalina/startup/mbeans-descriptors.xml b/src/main/resources/org/apache/catalina/startup/mbeans-descriptors.xml
---- a/src/main/resources/org/apache/catalina/startup/mbeans-descriptors.xml	2026-11-11 21:34:11.000000000 +0900
-+++ b/src/main/resources/org/apache/catalina/startup/mbeans-descriptors.xml	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/catalina/startup/mbeans-descriptors.xml	2026-12-04 03:06:33.000000000 +0900
++++ b/src/main/resources/org/apache/catalina/startup/mbeans-descriptors.xml	2026-12-04 03:01:31.000000000 +0900
 @@ -54,111 +54,4 @@
  
    </mbean>
@@ -9501,8 +9657,8 @@ diff -ruN a/src/main/resources/org/apache/catalina/startup/mbeans-descriptors.xm
 -
  </mbeans-descriptors>
 diff -ruN a/src/main/resources/org/apache/catalina/valves/mbeans-descriptors.xml b/src/main/resources/org/apache/catalina/valves/mbeans-descriptors.xml
---- a/src/main/resources/org/apache/catalina/valves/mbeans-descriptors.xml	2026-11-11 21:34:12.000000000 +0900
-+++ b/src/main/resources/org/apache/catalina/valves/mbeans-descriptors.xml	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/catalina/valves/mbeans-descriptors.xml	2026-12-04 03:06:34.000000000 +0900
++++ b/src/main/resources/org/apache/catalina/valves/mbeans-descriptors.xml	2026-12-04 03:01:33.000000000 +0900
 @@ -634,31 +634,4 @@
  
    </mbean>
@@ -9536,8 +9692,8 @@ diff -ruN a/src/main/resources/org/apache/catalina/valves/mbeans-descriptors.xml
 -  </mbean>
  </mbeans-descriptors>
 diff -ruN a/src/main/resources/org/apache/coyote/http11/LocalStrings.properties b/src/main/resources/org/apache/coyote/http11/LocalStrings.properties
---- a/src/main/resources/org/apache/coyote/http11/LocalStrings.properties	2026-11-11 21:34:13.000000000 +0900
-+++ b/src/main/resources/org/apache/coyote/http11/LocalStrings.properties	2026-11-11 21:31:25.000000000 +0900
+--- a/src/main/resources/org/apache/coyote/http11/LocalStrings.properties	2026-12-04 03:06:34.000000000 +0900
++++ b/src/main/resources/org/apache/coyote/http11/LocalStrings.properties	2026-12-04 03:01:36.000000000 +0900
 @@ -47,7 +47,6 @@
  http11processor.response.invalidHeader=The HTTP response header [{0}] with value [{1}] has been removed from the response because it is invalid
  http11processor.sendfile.error=Error sending data using sendfile. May be caused by invalid request attributes for start/end points
@@ -9547,8 +9703,8 @@ diff -ruN a/src/main/resources/org/apache/coyote/http11/LocalStrings.properties 
  iib.available.readFail=A non-blocking read failed while attempting to determine if data was available
  iib.eof.error=Unexpected EOF read on the socket
 diff -ruN a/src/main/resources/org/apache/coyote/mbeans-descriptors.xml b/src/main/resources/org/apache/coyote/mbeans-descriptors.xml
---- a/src/main/resources/org/apache/coyote/mbeans-descriptors.xml	2026-11-11 21:34:14.000000000 +0900
-+++ b/src/main/resources/org/apache/coyote/mbeans-descriptors.xml	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/coyote/mbeans-descriptors.xml	2026-12-04 03:06:35.000000000 +0900
++++ b/src/main/resources/org/apache/coyote/mbeans-descriptors.xml	2026-12-04 03:01:38.000000000 +0900
 @@ -60,33 +60,4 @@
  
      </mbean>
@@ -9585,8 +9741,8 @@ diff -ruN a/src/main/resources/org/apache/coyote/mbeans-descriptors.xml b/src/ma
  </mbeans-descriptors>
 \ No newline at end of file
 diff -ruN a/src/main/resources/org/apache/tomcat/util/descriptor/web/mbeans-descriptors.xml b/src/main/resources/org/apache/tomcat/util/descriptor/web/mbeans-descriptors.xml
---- a/src/main/resources/org/apache/tomcat/util/descriptor/web/mbeans-descriptors.xml	2026-11-11 21:34:16.000000000 +0900
-+++ b/src/main/resources/org/apache/tomcat/util/descriptor/web/mbeans-descriptors.xml	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/tomcat/util/descriptor/web/mbeans-descriptors.xml	2026-12-04 03:06:37.000000000 +0900
++++ b/src/main/resources/org/apache/tomcat/util/descriptor/web/mbeans-descriptors.xml	2026-12-04 03:01:43.000000000 +0900
 @@ -21,7 +21,6 @@
  <mbeans-descriptors>
  
@@ -9612,8 +9768,8 @@ diff -ruN a/src/main/resources/org/apache/tomcat/util/descriptor/web/mbeans-desc
            domain="Catalina"
            group="Resources"
 diff -ruN a/src/main/resources/org/apache/tomcat/util/net/mbeans-descriptors.xml b/src/main/resources/org/apache/tomcat/util/net/mbeans-descriptors.xml
---- a/src/main/resources/org/apache/tomcat/util/net/mbeans-descriptors.xml	2026-11-11 21:34:18.000000000 +0900
-+++ b/src/main/resources/org/apache/tomcat/util/net/mbeans-descriptors.xml	2026-11-11 21:27:12.000000000 +0900
+--- a/src/main/resources/org/apache/tomcat/util/net/mbeans-descriptors.xml	2026-12-04 03:06:38.000000000 +0900
++++ b/src/main/resources/org/apache/tomcat/util/net/mbeans-descriptors.xml	2026-12-04 03:01:49.000000000 +0900
 @@ -56,8 +56,6 @@
      <attribute   name="daemon"
                   type="boolean"/>

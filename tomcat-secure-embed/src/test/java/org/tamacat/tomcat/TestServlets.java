@@ -78,6 +78,29 @@ public final class TestServlets {
         }
     }
 
+    /**
+     * Reads the request body one byte at a time, calling {@code available()} before each read (as some frameworks
+     * do), and echoes the number of bytes read.
+     */
+    public static class AvailableBodyServlet extends HttpServlet {
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+            jakarta.servlet.ServletInputStream in = req.getInputStream();
+            int count = 0;
+            while (true) {
+                in.available();
+                if (in.read() == -1) {
+                    break;
+                }
+                count++;
+            }
+            resp.setContentType("text/plain;charset=UTF-8");
+            resp.getWriter().print("length=" + count);
+        }
+    }
+
     public static class FailingServlet extends HttpServlet {
         private static final long serialVersionUID = 1L;
 
